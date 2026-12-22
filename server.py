@@ -45,8 +45,9 @@ def slug(text):
 
 
 def natural_key(text):
-    """Ordena 'P2' antes de 'P10'; 'Exam Theory' fica sempre por último."""
-    last = 1 if text.strip().lower().startswith("exam theory") else 0
+    """Ordena 'P2' antes de 'P10'; 'Final Project' vai para o fim e 'Exam Theory' é sempre o último."""
+    t = text.strip().lower()
+    last = 2 if t.startswith("exam theory") else 1 if t.startswith("final project") else 0
     return [last] + [int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", text)]
 
 

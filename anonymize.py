@@ -100,7 +100,7 @@ def _style_at(page, rect):
     if not best:
         return "helv", (0, 0, 0)
     name, flags = best["font"].lower(), best["flags"]
-    serif = bool(flags & 4) or any(k in name for k in ("times", "serif", "roman", "cmr", "cmti", "lmroman", "georgia", "garamond", "cambria"))
+    serif = (bool(flags & 4) and "biolinum" not in name) or any(k in name for k in ("times", "serif", "roman", "cmr", "cmti", "lmroman", "georgia", "garamond", "cambria"))
     italic = bool(flags & 2) or "italic" in name or "oblique" in name or "cmti" in name
     bold = bool(flags & 16) or "bold" in name
     font = {(True, False, False): "tiro", (True, True, False): "tiit", (True, False, True): "tibo", (True, True, True): "tibi",
@@ -111,7 +111,7 @@ def _style_at(page, rect):
 
 def _font_for(span):
     name, flags = span["font"].lower(), span["flags"]
-    serif = bool(flags & 4) or any(k in name for k in ("times", "serif", "roman", "cmr", "cmti", "lmroman", "georgia", "garamond", "cambria"))
+    serif = (bool(flags & 4) and "biolinum" not in name) or any(k in name for k in ("times", "serif", "roman", "cmr", "cmti", "lmroman", "georgia", "garamond", "cambria"))
     italic = bool(flags & 2) or "italic" in name or "oblique" in name or "cmti" in name
     bold = bool(flags & 16) or "bold" in name
     return {(True, False, False): "tiro", (True, True, False): "tiit", (True, False, True): "tibo", (True, True, True): "tibi",
@@ -201,6 +201,51 @@ def _rewrite_cover_authors(page, names, pymupdf):
     return 0
 
 
+def _rewrite_author_lists(page, names, pymupdf):
+    """Listas de autores sem rótulo: nomes empilhados na capa e a lista no cabeçalho corrido
+    ('A, B, Eu, and C'). A autora vai primeiro e os demais ficam só com as iniciais."""
+    me = self_name()
+    if not me:
+        return 0
+    folded = [_fold(n) for n in names]
+    known = folded + [_fold(me)]
+    text = lambda l: "".join(sp["text"] for sp in l["spans"]).strip()
+    lines = [l for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) if text(l)]
+    lines.sort(key=lambda l: (l["bbox"][1], l["bbox"][0]))
+    key = lambda a: 0 if _fold(a) == _fold(me) else 1
+    show = lambda a: me if _fold(a) == _fold(me) else anonymize_text(a, names)
+    jobs, count = [], 0  # (linha, texto novo, alinhamento)
+    if page.number == 0:
+        run = []
+        for l in lines + [None]:
+            if l is not None and _fold(text(l)) in known:
+                run.append(l)
+                continue
+            found = [_fold(text(x)) for x in run]
+            if len(run) > 1 and _fold(me) in found and any(f in folded for f in found):
+                jobs += [(x, show(a), "center") for x, a in zip(run, sorted((text(x) for x in run), key=key))]
+                count += len(run) - 1
+            run = []
+    for l in lines:
+        items = [a.strip() for a in re.split(r",\s*and\s+|,\s*|\s+and\s+", text(l)) if a.strip()]
+        if len(items) > 2 and all(_fold(a) in known for a in items) and _fold(me) in map(_fold, items):
+            new = [show(a) for a in sorted(items, key=key)]
+            right = page.rect.width - l["bbox"][2] < l["bbox"][0]
+            jobs.append((l, ", ".join(new[:-1]) + ", and " + new[-1], "right" if right else "left"))
+            count += len(items) - 1
+    for l, _, _ in jobs:
+        page.add_redact_annot(pymupdf.Rect(l["bbox"]), fill=None)
+    if jobs:
+        page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
+    for l, t, align in jobs:
+        sp = l["spans"][0]
+        font, (x0, _, x1, _) = _font_for(sp), l["bbox"]
+        w = pymupdf.get_text_length(t, fontname=font, fontsize=sp["size"])
+        x = {"left": x0, "right": x1 - w, "center": (x0 + x1 - w) / 2}[align]
+        page.insert_text((x, sp["origin"][1]), t, fontsize=sp["size"], fontname=font, color=_color(sp))
+    return count
+
+
 def redact_pdf(src: Path, dest: Path, names: list[str], title: str) -> int:
     """Copia `src` para `dest` com os nomes trocados por iniciais. Devolve quantas trocas fez."""
     pymupdf = _load_pymupdf()
@@ -209,6 +254,7 @@ def redact_pdf(src: Path, dest: Path, names: list[str], title: str) -> int:
     total = 0
     for page in doc:
         total += _rewrite_cover_authors(page, names, pymupdf)
+        total += _rewrite_author_lists(page, names, pymupdf)
         words = page.get_text("words")  # x0, y0, x1, y1, texto, bloco, linha, n
         clean = [_fold(w[4]).strip(".,;:()") for w in words]
         fills = []

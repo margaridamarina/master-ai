@@ -6,7 +6,56 @@
       "id": "ml1",
       "nome": "Machine Learning I",
       "sigla": "ML1",
-      "trabalhos": []
+      "trabalhos": [
+        {
+          "titulo": "Unit 3 — Overfitting",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-3-overfitting.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Unit 4.1 — Metrics",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-4-1-metrics.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Unit 4.2 — Multiclass Classification",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-4-2-multiclass-classification.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Unit 5 — Cross-validation",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-5-cross-validation.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Unit 6 — Machine Learning Libraries in Julia",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-6-machine-learning-libraries-in-julia.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Unit 7 — Ensemble Models",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-7-ensemble-models.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Unit 8 — Dimension Reduction",
+          "descricao": "",
+          "pdf": "pdfs/ml1/unit-8-dimension-reduction.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Final Project — Human Activity Recognition with Smartphone Sensors",
+          "descricao": "",
+          "pdf": "pdfs/ml1/final-project-human-activity-recognition-with-smartphone-sensors.pdf",
+          "existe": true
+        }
+      ]
     },
     {
       "id": "nlu",

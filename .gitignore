@@ -5,3 +5,5 @@ __pycache__/
 anonimizar.txt
 # Configuração local (caminhos do computador); o site usa docs/data.json
 /portfolio.json
+# Cópias preparadas dos notebooks de ML1 (sem caminhos locais nas saídas)
+/fontes/
