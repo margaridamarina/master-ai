@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — MSc in Artificial Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1120; --navy-2: #131c31; --navy-3: #1e293b;
+    --indigo: #6366f1; --indigo-deep: #4f46e5; --indigo-soft: #eef0ff; --cyan: #22d3ee;
+    --ink: #0f172a; --muted: #64748b; --bone: #ffffff; --paper: #f8fafc; --rule: #e2e8f0;
+    --danger: #e5484d; --line: 1px solid var(--rule);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font: 16px/1.5 'Archivo', system-ui, sans-serif; letter-spacing: -0.01em;
+    background: var(--paper); color: var(--ink);
+  }
+  .display { font-family: 'Anton', Impact, sans-serif; font-weight: 400; line-height: .98; text-transform: uppercase; letter-spacing: .005em; }
+  .pill { border-radius: 999px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            height: 72px; padding: 0 40px; background: var(--navy); color: var(--bone);
+            border-bottom: 1px solid var(--navy-3); }
+  .tag { border: 1px solid rgba(99,102,241,.6); color: #c7d2fe; background: rgba(99,102,241,.12);
+         font-weight: 600; padding: 8px 18px; font-size: 14px; white-space: nowrap; }
+
+  /* Tabs */
+  .tabs { display: flex; background: var(--navy-2); border-bottom: 1px solid var(--navy-3); overflow-x: auto; }
+  .tabs button {
+    flex: 1 0 auto; border: 0; border-right: 1px solid var(--navy-3); background: none; cursor: pointer;
+    color: #94a3b8; padding: 16px 24px; font-size: 24px; text-align: left;
+    display: flex; align-items: baseline; gap: 10px; box-shadow: inset 0 -3px 0 transparent;
+  }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button:hover { color: var(--bone); background: var(--navy-3); }
+  .tabs button.active { color: var(--bone); background: var(--navy-3); box-shadow: inset 0 -3px 0 var(--indigo); }
+  .tabs .n { font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: rgba(148,163,184,.15); }
+  .tabs button.active .n { background: var(--indigo); color: var(--bone); }
+
+  /* Main */
+  body { height: 100vh; display: flex; flex-direction: column; }
+  .topbar, .tabs { flex-shrink: 0; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 340px 1fr; }
+  aside { border-right: var(--line); overflow-y: auto; background: var(--bone); }
+  .subject { padding: 28px 28px 20px; border-bottom: var(--line); }
+  .subject small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--indigo); }
+  .subject h2 { font-size: 36px; margin: 8px 0 0; }
+  .work {
+    display: grid; grid-template-columns: 52px 1fr; gap: 12px; width: 100%;
+    text-align: left; font: inherit; color: inherit; cursor: pointer;
+    background: var(--bone); border: 0; border-bottom: var(--line); padding: 18px 28px;
+    box-shadow: inset 3px 0 0 transparent;
+  }
+  .work:hover { background: var(--paper); }
+  .work.active { background: var(--indigo-soft); box-shadow: inset 3px 0 0 var(--indigo); }
+  .work .num { font-size: 32px; line-height: 1; color: #94a3b8; }
+  .work.active .num { color: var(--indigo); }
+  .work strong { display: block; font-weight: 700; font-size: 16px; }
+  .work span { display: block; font-size: 14px; margin-top: 4px; color: var(--muted); }
+  .work .missing { color: var(--danger); font-weight: 600; }
+  .none { padding: 28px; color: var(--muted); }
+
+  section { display: flex; flex-direction: column; min-height: 0; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+             background: var(--navy); color: var(--bone); padding: 14px 24px; }
+  .toolbar h3 { margin: 0; font-size: 22px; }
+  .btn { background: var(--indigo-deep); color: var(--bone); font-weight: 600; text-decoration: none; padding: 9px 18px; font-size: 14px; white-space: nowrap; }
+  .btn:hover { background: var(--indigo); }
+  iframe { flex: 1; width: 100%; border: 0; background: #3b4252; }
+  .empty { margin: auto; padding: 48px; max-width: 560px; color: var(--muted); }
+  .empty .display { font-size: 52px; margin: 0 0 16px; color: var(--ink); }
+  .empty code { display: inline-block; margin-top: 8px; background: var(--indigo-soft); color: var(--indigo-deep); border: 1px solid #c7d2fe; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+
+  @media (max-width: 820px) {
+    .topbar { padding-left: 20px; padding-right: 20px; }
+    body { height: auto; }
+    main { grid-template-columns: 1fr; }
+    aside { border-right: 0; border-bottom: var(--line); }
+    iframe { min-height: 80vh; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tag pill">MSc in Artificial Intelligence</div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main id="main">
+  <aside>
+    <div class="subject"><small id="sigla"></small><h2 class="display" id="materia-nome"></h2></div>
+    <div id="lista"></div>
+  </aside>
+  <section id="viewer"></section>
+</main>
+
+<script>
+let data, materia, idx;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = (n) => String(n + 1).padStart(2, "0");
+
+async function init() {
+  data = await (await fetch("data.json", { cache: "no-store" })).json();
+  document.title = data.titulo;
+  window.addEventListener("hashchange", route);
+  route();
+}
+
+function route() {
+  const [mid, i] = location.hash.slice(1).split("/");
+  materia = data.materias.find((m) => m.id === mid)
+    || data.materias.find((m) => m.trabalhos.length) || data.materias[0];
+  idx = Number.isInteger(+i) && materia.trabalhos[+i] ? +i : (materia.trabalhos.length ? 0 : null);
+  render();
+}
+
+function render() {
+  $("tabs").innerHTML = data.materias.map((m) => `
+    <button class="display ${m === materia ? "active" : ""}" onclick="location.hash='${m.id}'">
+      ${esc(m.sigla || m.nome)}<span class="n">${m.trabalhos.length}</span>
+    </button>`).join("");
+
+  $("sigla").textContent = materia.sigla || "";
+  $("materia-nome").textContent = materia.nome;
+  $("lista").innerHTML = materia.trabalhos.length
+    ? materia.trabalhos.map((t, i) => `
+        <button class="work ${i === idx ? "active" : ""}" onclick="location.hash='${materia.id}/${i}'">
+          <div class="display num">${pad(i)}</div>
+          <div>
+            <strong>${esc(t.titulo)}</strong>
+            ${t.descricao ? `<span>${esc(t.descricao)}</span>` : ""}
+            ${t.existe ? "" : `<span class="missing">File not found</span>`}
+          </div>
+        </button>`).join("")
+    : `<p class="none">No projects yet.</p>`;
+
+  const t = idx !== null ? materia.trabalhos[idx] : null;
+  if (!t) {
+    $("viewer").innerHTML = `<div class="empty">
+      <p class="display">Coming soon.</p>
+      <p>Projects for <b>${esc(materia.nome)}</b> will be added here.</p></div>`;
+    return;
+  }
+  const src = t.pdf;
+  $("viewer").innerHTML = `
+    <div class="toolbar">
+      <h3 class="display">${esc(t.titulo)}</h3>
+    </div>
+    ${t.existe ? `<iframe src="${src}#view=FitH" title="${esc(t.titulo)}"></iframe>`
+               : `<div class="empty"><p class="display">File not found.</p></div>`}`;
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# PDFs convertidos localmente (as cópias publicadas ficam em docs/pdfs)
+/pdfs/
+__pycache__/
+.venv/
+anonimizar.txt
+# Configuração local (caminhos do computador); o site usa docs/data.json
+/portfolio.json

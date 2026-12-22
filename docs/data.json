@@ -1,0 +1,162 @@
+{
+  "titulo": "Portfolio — MSc in Artificial Intelligence",
+  "autora": "Margarida Melo",
+  "materias": [
+    {
+      "id": "ml1",
+      "nome": "Machine Learning I",
+      "sigla": "ML1",
+      "trabalhos": []
+    },
+    {
+      "id": "nlu",
+      "nome": "Natural Language Understanding",
+      "sigla": "NLU",
+      "trabalhos": [
+        {
+          "titulo": "P0 — Simple Models with Keras",
+          "descricao": "",
+          "pdf": "pdfs/nlu/p0-simple-models-with-keras.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "P1 — POS Tagging",
+          "descricao": "",
+          "pdf": "pdfs/nlu/p1-pos-tagging.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "P2 — Transition-based Dependency Parsing",
+          "descricao": "",
+          "pdf": "pdfs/nlu/p2-transition-based-dependency-parsing.pdf",
+          "existe": true
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "nome": "Data Engineering",
+      "sigla": "DE",
+      "trabalhos": [
+        {
+          "titulo": "Project 1 — Analytical Repository Engineering",
+          "descricao": "",
+          "pdf": "pdfs/de/project-1-analytical-repository-engineering.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Project 2 — Visual Analytics and Decision Support",
+          "descricao": "",
+          "pdf": "pdfs/de/project-2-visual-analytics-and-decision-support.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Project 3 — Architecture Reflection",
+          "descricao": "",
+          "pdf": "pdfs/de/project-3-architecture-reflection.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Exam Theory",
+          "descricao": "",
+          "pdf": "pdfs/de/exam-theory.pdf",
+          "existe": true
+        }
+      ]
+    },
+    {
+      "id": "aif",
+      "nome": "Artificial Intelligence Fundamentals",
+      "sigla": "AIF",
+      "trabalhos": [
+        {
+          "titulo": "Lab 1 — Implementation of Search Algorithms",
+          "descricao": "",
+          "pdf": "pdfs/aif/lab-1-implementation-of-search-algorithms.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Lab 2 — Ontologies",
+          "descricao": "",
+          "pdf": "pdfs/aif/lab-2-ontologies.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Exam Theory",
+          "descricao": "",
+          "pdf": "pdfs/aif/exam-theory.pdf",
+          "existe": true
+        }
+      ]
+    },
+    {
+      "id": "cv1",
+      "nome": "Computer Vision I",
+      "sigla": "CV1",
+      "trabalhos": [
+        {
+          "titulo": "Lab 1 — Rigid Transformations, Edge Detection and Image Pyramids",
+          "descricao": "",
+          "pdf": "pdfs/cv1/lab-1-rigid-transformations-edge-detection-and-image-pyramids.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Lab 2 — Segmentation and Feature Descriptors",
+          "descricao": "",
+          "pdf": "pdfs/cv1/lab-2-segmentation-and-feature-descriptors.pdf",
+          "existe": true
+        }
+      ]
+    },
+    {
+      "id": "ir1",
+      "nome": "Intelligent Robotics I",
+      "sigla": "IR1",
+      "trabalhos": [
+        {
+          "titulo": "Task 1 — Analysis of the Spot Robot in Construction",
+          "descricao": "",
+          "pdf": "pdfs/ir1/task-1-analysis-of-the-spot-robot-in-construction.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Task 2 — Follow Line (Vision-based PD Control)",
+          "descricao": "",
+          "pdf": "pdfs/ir1/task-2-follow-line-vision-based-pd-control.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Task 3 — Basic Vacuum Cleaner",
+          "descricao": "",
+          "pdf": "pdfs/ir1/task-3-basic-vacuum-cleaner.pdf",
+          "existe": true
+        }
+      ]
+    },
+    {
+      "id": "rp",
+      "nome": "Reasoning and Planning",
+      "sigla": "RP",
+      "trabalhos": [
+        {
+          "titulo": "Lab 1 — Slant Puzzle (ASP with clingo)",
+          "descricao": "",
+          "pdf": "pdfs/rp/lab-1-slant-puzzle-asp-with-clingo.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Lab 2 — Elevator Planning (temporal ASP with telingo)",
+          "descricao": "",
+          "pdf": "pdfs/rp/lab-2-elevator-planning-temporal-asp-with-telingo.pdf",
+          "existe": true
+        },
+        {
+          "titulo": "Lab 3 — Reasoning under Uncertainty",
+          "descricao": "",
+          "pdf": "pdfs/rp/lab-3-reasoning-under-uncertainty.pdf",
+          "existe": true
+        }
+      ]
+    }
+  ]
+}
